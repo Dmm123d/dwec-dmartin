@@ -10,7 +10,7 @@ console.log("recibido.js cargado");
 console.log("Ha llegado:", location.search);
 
 // URLSearchParams la separa en pares nombre → valor y decodifica las tildes y los espacios.
-// El modelo: un dato suelto, por su name
+// Un dato suelto, leído por su name
 const parametros = new URLSearchParams(location.search);
 console.log("nombre =", parametros.get("nombre"));
 

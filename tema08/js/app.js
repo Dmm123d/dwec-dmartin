@@ -18,7 +18,7 @@ const comentariosCasilla = document.querySelector("#comentarios");
 // Cada campo está en un <div class="mb-3"> con su <div class="invalid-feedback">
 // ============================================================
 
-// Ya está hecha: es el modelo
+// Pone el borde rojo al campo y escribe el mensaje en su aviso
 function mostrarError(campo, mensaje) {
   campo.classList.add("is-invalid");                         // borde rojo de Bootstrap
   const aviso = campo.closest(".mb-3").querySelector(".invalid-feedback");
@@ -138,6 +138,7 @@ form.addEventListener("submit", (e) => {
 comentariosCasilla.addEventListener("input", () => {
   const contador = document.querySelector("#contador");
   contador.textContent = `${comentariosCasilla.value.length} de ${comentariosCasilla.maxLength} caracteres`;
+  console.log("Contador:", contador.textContent);
 });
 
 // Nivel de JavaScript: el valor del range se escribe en su <output>
@@ -169,7 +170,7 @@ emailCasilla.addEventListener("input", () => {
 });
 
 // Al escribir en el segundo correo también se comprueban
-email2Casilla.addEventListener("input", comprobarCorreos);
+email2Casilla.addEventListener("input", () => comprobarCorreos());
 
 // Cada campo quita su error en cuanto se corrige
 form.querySelectorAll("input, select, textarea").forEach((campo) => {

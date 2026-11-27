@@ -1,17 +1,8 @@
 # Tarea 8 · Formulario de inscripción
 
-**Autor:** [Tu nombre y apellidos] · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
+**Autor:** David Martín Martí · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
 
-> **Plantilla de la tarea 8.** Cómo usarla:
->
-> 1. Copia esta carpeta en tu repositorio de DWEC y cámbiale el nombre a `tema08`.
-> 2. Esta vez el formulario lo maquetas tú: `index.html` solo trae el primer campo, «nombre», como modelo. Los `id` que usa el JavaScript están en el enunciado.
-> 3. `js/app.js` trae `mostrarError()` hecha y el resto con `TODO`; `js/recibido.js`, la lectura de un dato como modelo.
-> 4. Flechas en los callbacks y, dentro de ellos, `e.target` en vez de `this`. Nada de `alert()`.
-> 5. Sustituye las imágenes de `capturas/` por las tuyas, **con el mismo nombre**.
-> 6. Todo lo que va entre [corchetes] es un hueco: cámbialo por lo tuyo. Al terminar, borra este aviso.
-
-[Una o dos líneas: qué hay en esta carpeta y cómo se ve. Por ejemplo: abrir la carpeta en VS Code, pulsar **Go Live** y probar el formulario con la consola abierta (F12).]
+Formulario de inscripción a las «Jornadas de Desarrollo Web 2026» (`index.html`) y la página a la que llega por GET (`recibido.html`). En la carpeta están también la de js, con `app.js` (validación, eventos y resumen) y `recibido.js` (lectura de la URL), la de capturas y este `README.md`.
 
 ## Capturas
 
@@ -19,40 +10,40 @@
 
 <img src="capturas/a-pagina.png" alt="El formulario vacío con mi nombre en la navbar" width="600">
 
-[Tu nombre y el formulario completo, con sus dos fieldset.]
+Mi nombre en la navbar y el formulario vacío con sus dos fieldset, «Tus datos» y «Tu inscripción», con dos campos por fila en la rejilla. A la derecha, la tarjeta del resumen.
 
 ### b) Ejercicio 2: el mensaje del navegador
 
 <img src="capturas/b-ej2-navegador.png" alt="El mensaje del navegador sobre un campo" width="600">
 
-[Qué campo falla y qué dice el navegador. Qué pasó al quitar un required desde F12 y por qué hay que validar también en el servidor.]
+Sin `novalidate`, al enviar con el nombre vacío el navegador para el envío y muestra «Rellene este campo.» en el primer campo que falla. Si con F12 quito el `required` del nombre, el formulario se envía sin nombre y llega `nombre=` vacío a `recibido.html`. Cualquiera puede cambiar el HTML o mandar la petición sin pasar por el formulario, así que el servidor tiene que validar siempre.
 
 ### c) Ejercicio 3: lo que llega por GET
 
 <img src="capturas/c-ej3-recibido.png" alt="recibido.html con los datos en la URL y en una tabla" width="600">
 
-[Con la barra de direcciones a la vista. Qué viaja en la URL, qué campo no llega y por qué nunca mandarías una contraseña por GET.]
+Por GET los datos viajan en la URL, después del `?`, como pares `name=valor` separados por `&` y codificados (la @ del correo es `%40` y el espacio de «Llego tarde.» es `+`). «Repite el correo» no llega porque no tiene `name`, y el teléfono llega vacío. Una contraseña nunca iría por GET, porque se quedaría a la vista en la barra, en el historial y en los registros del servidor.
 
 ### d) Ejercicio 4: los errores, junto a cada campo
 
-![Los errores debajo de cada campo](capturas/d-ej4-errores.png)
+<img src="capturas/d-ej4-errores.png" alt="Los errores debajo de cada campo" width="600">
 
-[Al menos cuatro errores distintos y de dónde sale cada mensaje.]
+Cada mensaje sale de `mensajeDe()` según `validity`. Los correos sin @ dan `typeMismatch`, el teléfono de 5 cifras da `patternMismatch` y la fecha de 2015 da `rangeOverflow`; estos dos últimos usan el `title` del campo. La modalidad, el taller y las condiciones vacíos dan `valueMissing`, con el texto de `OBLIGATORIOS`. En la consola queda el rastro de cada error.
 
 ### e) Ejercicios 5 y 6: eventos y resumen
 
 <img src="capturas/e-ej5-ej6.png" alt="El contador, el nivel, los correos que no coinciden y el resumen" width="600">
 
-[El contador y el nivel después de escribir, el error de los correos y el resumen de FormData.]
+Con el evento `input`, el contador marca «12 de 200 caracteres» y el nivel está en 6. Los correos son distintos, así que `comprobarCorreos()` pone el error con `setCustomValidity`. El resumen con `FormData` da 9 datos, sin «Repite el correo», que no tiene `name`.
 
 ## Reflexión
 
-[De 5 a 8 líneas: ¿qué ganas validando con JavaScript en vez de dejarlo al navegador? ¿Por qué ni una ni otra bastan sin validar también en el servidor? ¿Qué pasa con `this` si el manejador del submit es una flecha?]
+Validando con JavaScript decido yo el texto de cada error y lo enseño debajo de su campo, todos a la vez y con el estilo de Bootstrap, mientras que el navegador solo enseña un globo cada vez y con su texto. Pero las dos validaciones se hacen en el equipo del usuario: se pueden saltar quitando atributos con F12, desactivando JavaScript o mandando la petición directamente, por eso el servidor tiene que validar siempre. Si el manejador del submit es una flecha, `this` no es el formulario sino `window`, porque la flecha no tiene `this` propio; por eso uso `e.target`.
 
 ## Fuentes
 
-- [Título de la página](https://enlace-a-la-fuente)
+- Presentación del Tema 8.
 
 ## Uso de IA
 
-[Si has usado IA: qué herramienta, para qué y qué hiciste después con su respuesta. Si no la has usado, borra este apartado.]
+He usado Claude (Anthropic) para revisar la práctica en caso de tener fallos, y posteriormente corregirlos. Tambien lo he usado para el comentado de todo el proyecto, y la redacción de un borrador de este README.md, que he adaptado y editado.

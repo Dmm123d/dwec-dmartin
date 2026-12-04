@@ -1,5 +1,5 @@
 /*
-  Tarea 9 · DWEC · [Tu nombre y apellidos]
+  Tarea 9 · DWEC · David Martín Martí
   Laboratorio de eventos.
 
   Cómo usar esta plantilla:
@@ -43,20 +43,37 @@ function formaAtributo() {
 // TODO: forma 2. Selecciona #btnPropiedad y asígnale DOS veces la propiedad onclick, cada vez con una flecha
 //       que llame a anotar1() con un texto distinto: «primer manejador» y «segundo manejador».
 //       Pulsa el botón: ¿cuántas líneas salen? ¿Por qué?
+const btnPropiedad = document.getElementById("btnPropiedad");
+btnPropiedad.onclick = () => anotar1("propiedad onclick", "primer manejador");
+btnPropiedad.onclick = () => anotar1("propiedad onclick", "segundo manejador");
 
 // TODO: forma 3. Lo mismo con #btnListener, pero con addEventListener("click", ...) dos veces.
+const btnListener = document.getElementById("btnListener");
+btnListener.addEventListener("click", () => {
+  anotar1("addEventListener", "primer manejador");
+});
+
+btnListener.addEventListener("click", () => {
+  anotar1("addEventListener", "segundo manejador");
+});
 
 // TODO: #btnUnaVez, con addEventListener y { once: true } como tercer parámetro. Al pulsarlo, anota una línea
 //       y cambia el texto del botón por «Ya no responde» con e.currentTarget.
 //       ¿Por qué e.currentTarget y no e.target? Pulsa justo en el icono y mira los dos en la consola.
-
+const btnUnaVez = document.getElementById("btnUnaVez");
+btnUnaVez.addEventListener("click", (e) => {
+  anotar1("solo una vez",e.currentTarget.id);
+}, { once : true });
 // Ya está hecha: vacía el registro (también la usa el atajo del ejercicio 2)
 function limpiarRegistro1() {
   registro1.textContent = "";
 }
 
 // TODO: que #limpiar1 llame a limpiarRegistro1() al pulsarlo.
-
+const limpiar1 = document.getElementById("limpiar1");
+limpiar1.addEventListener("click", () => {
+  limpiarRegistro1();
+});
 
 // ============================================================
 // Ejercicio 2 · Teclado
@@ -74,14 +91,43 @@ function marcar(etiqueta, pulsada) {
 
 // TODO: keydown en #teclas: escribe e.key en #tecla y e.code en #codigo, y marca #mayus, #ctrl y #alt con
 //       marcar() según e.shiftKey, e.ctrlKey y e.altKey. Rastro en la consola con los dos valores.
+teclas.addEventListener("keydown", (e) => {
+  tecla.textContent = e.key;
+  codigo.textContent = e.code;
+  
+  const mayus = document.getElementById("mayus");
+  const ctrl = document.getElementById("ctrl");
+  const alt = document.getElementById("alt");
+
+  marcar(mayus, e.shiftKey);
+  marcar(ctrl, e.ctrlKey);
+  marcar(alt, e.altKey);
+
+  console.log(`Tecla: ${e.key}; Código: ${e.code};`);
+});
 
 // TODO: keydown en #soloCifras. Si la tecla es un carácter (e.key.length === 1), no es una cifra y no se está
 //       pulsando Ctrl (e.ctrlKey), cancélala con e.preventDefault() y explica en #aviso2 qué ha pasado,
 //       por ejemplo: «a» no es una cifra: no se escribe. Si no, vacía #aviso2.
 //       Las teclas especiales (Backspace, Tab, las flechas) tienen nombres largos: así siguen funcionando.
+document.getElementById("soloCifras").addEventListener("keydown", (e) => {
+  if (e.key.length === 1 && !Number(e.key) && !e.ctrlKey) {
+    e.preventDefault();
+    document.getElementById("aviso2").textContent = `«${e.key}» no es una cifra: no se escribe.`;
+  } else {
+    document.getElementById("aviso2").textContent = "";
+  }
+});
 
 // TODO: el atajo. keydown en document: si e.key es "Escape", limpia los registros de los ejercicios 1 y 3,
 //       la casilla #teclas y las etiquetas #tecla y #codigo (vuelven a «–»).
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    teclas.value = "";
+    tecla.textContent = "-";
+    codigo.textContent = "-";
+  }
+});
 
 
 // ============================================================
@@ -113,6 +159,21 @@ function anotar3(e, fase) {
 //         está marcada y la caja que escucha es #medio (e.currentTarget.id), pare la propagación con
 //         e.stopPropagation(). Para que se vea, añade « → stopPropagation()» a la última línea:
 //         registro3.lastElementChild.append(" → stopPropagation()").
+document.querySelectorAll("#exterior","#medio","#interior").forEach((elemento) => {
+  elemento.addEventListener("click", (e) => {
+    if (verCaptura.checked) {
+      anotar3(e, "captura");
+    }
+  }, true);
+  elemento.addEventListener("click", (e) => {
+    const medio = document.getElementById("medio");
+    anotar3(e, "burbujeo");
+    if (pararEnMedio.checked && e.currentTarget.id === medio) {
+      e.stopPropagation();
+      registro3.lastElementChild.append(" → stopPropagation()");
+    }
+  });
+});
 
 
 // ============================================================
@@ -132,7 +193,22 @@ function actualizarTotal() {
 //       <button type="button" class="btn-close" aria-label="Borrar">, y añádelo a #ideas.
 //       Ojo: sin addEventListener. De los clics ya se encarga la lista.
 function crearIdea(texto) {
+  const nuevoLi = document.createElement("li");
+  nuevoLi.classList.add("list-group-item","d-flex","align-items-center","gap-2");
+  
+  const textoSpan = document.createElement("span");
+  textoSpan.classList.add("flex-grow-1");
+  textoSpan.textContent = texto;
 
+  const boton = document.createElement("button");
+  boton.classList.add("btn-close");
+  boton.setAttribute("type","button");
+  boton.setAttribute("aria-label","Borrar");
+
+  nuevoLi.append(textoSpan);
+  nuevoLi.append(boton);
+
+  document.getElementById("ideas").append(nuevoLi);
 }
 
 // TODO: submit de #formIdea: cancela el envío. Si #idea está vacía (trim), márcala con "is-invalid" (el aviso ya

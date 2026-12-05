@@ -208,13 +208,29 @@ function crearIdea(texto) {
   nuevoLi.append(textoSpan);
   nuevoLi.append(boton);
 
-  document.getElementById("ideas").append(nuevoLi);
+  ideas.append(nuevoLi);
 }
 
 // TODO: submit de #formIdea: cancela el envío. Si #idea está vacía (trim), márcala con "is-invalid" (el aviso ya
 //       está en el HTML) y no sigas. Si no, quítale "is-invalid", llama a crearIdea(), vacía el formulario con
 //       e.target.reset() y llama a actualizarTotal().
 //       Y al escribir en #idea (evento input), quítale "is-invalid".
+document.getElementById("formIdea").addEventListener("submit",(e) => {
+  e.preventDefault();
+
+  if (idea.value.trim() === "") {
+    idea.classList.add("is-invalid");
+  } else {
+    idea.classList.remove("is-invalid");
+    crearIdea(idea.value.trim());
+    e.target.reset();
+    actualizarTotal();
+  }
+});
+
+idea.addEventListener("input", () => {
+  idea.classList.remove("is-invalid");
+});
 
 // TODO: la delegación. UN solo manejador de click en #ideas, no uno en cada <li>:
 //       · const li = e.target.closest("li"); si es null, no hagas nada;
@@ -222,6 +238,17 @@ function crearIdea(texto) {
 //       · si no, alterna en el li las clases "text-decoration-line-through" y "text-body-secondary";
 //       · al final, actualizarTotal().
 //       Comprueba que funciona igual con las dos ideas del HTML que con las que añades.
+ideas.addEventListener("click", (e) => {
+  const li = e.target.closest("li");
+
+  if (e.target.classList.contains("btn-close")) {
+    li.remove();
+  } else {
+    li.classList.toggle("text-decoration-line-through");
+    li.classList.toggle("text-body-secondary");
+  }
+  actualizarTotal();
+})
 
 actualizarTotal();
 
@@ -232,13 +259,17 @@ actualizarTotal();
 
 // ^ y $: la expresión tiene que cubrir el texto entero, no solo un trozo
 const REGLAS = {
-  dni: /^[0-9]{8}[A-Z]$/i                                     // ya está hecha: es el modelo
+  dni: /^[0-9]{8}[A-Z]$/i,                                     // ya está hecha: es el modelo
   // TODO: cp: cinco cifras y, al principio, una provincia de 01 a 52. Pista: tres posibilidades
   //       entre paréntesis y separadas por | : 0 y una cifra de 1 a 9, de 1 a 4 y cualquier cifra, 5 y de 0 a 2.
+  cp: /^(0[1-9]|[1-4][0-9]|5[0-2]){3}$/,
   // TODO: telefono: nueve cifras; la primera, 6, 7, 8 o 9.
+  telefono: /^[6-9][0-9]{8}$/,
   // TODO: matricula: cuatro cifras, un espacio opcional (?) y tres consonantes, sin vocales, Ñ ni Q.
+  matricula: /^[0-9]{4}\s?[BCDFGHJKLMNPRSTVWXYZ]{3}$/i,
   // TODO: correo: algo, una @, algo, un punto y al menos dos letras al final ({2,}, no {2,4}).
   //       Constrúyela por partes y pruébala en regex101.com antes de ponerla aquí.
+  correo: /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i
 };
 
 // TODO: delegación otra vez. UN solo manejador del evento input en #comprobador (el input de los campos sube):
@@ -246,12 +277,41 @@ const REGLAS = {
 //       · escribe la expresión en #patron con String();
 //       · si el valor (trim) está vacío, quita "is-valid" e "is-invalid" y no sigas;
 //       · si no, compruébalo con test() y pon "is-valid" o "is-invalid" (classList.toggle con segundo parámetro).
+document.getElementById("comprobador").addEventListener("input", (e) => {
+
+  const regla = REGLAS[e.target.id];
+
+  if (!regla) return;
+
+  document.getElementById("patron").textContent = String(regla);
+
+  if (e.target.value.trim() === "") {
+    e.target.classList.remove("is-valid","is-invalid");
+    return;
+  }
+
+  const valido = regla.test(e.target.value); 
+
+  e.target.classList.toggle("is-valid", valido);
+  e.target.classList.toggle("is-invalid", !valido);
+});
 
 // TODO: clic en #ocultar, con la expresión /[6789][0-9]{8}/g (la g: todas las coincidencias, no solo la primera):
 //       · match() sobre el texto de #texto5 para contar los teléfonos (ojo: devuelve null si no hay ninguno);
 //       · replace() para cambiarlos por "*********" y escribir el resultado en #resultado5;
 //       · el total en #aviso5: «Teléfonos ocultados: 3.».
 //       Después prueba a quitar la g: ¿qué cambia?
+document.getElementById("ocultar").addEventListener("click", (e) => {
+  const expresion = /[6789][0-9]{8}/g;
+  const textarea = document.getElementById("texto5");
+  const texto = textarea.value.trim();
+  const telefonos = texto.match(expresion);
+
+  const textoReplace = texto.replace(/[6789][0-9]{8}/g, "*********");
+
+  document.getElementById("resultado5").textContent = textoReplace;
+  document.getElementById("aviso5").textContent = `Teléfonos ocultados: ${(telefonos ?? []).length}.`;
+});
 
 
 // ============================================================

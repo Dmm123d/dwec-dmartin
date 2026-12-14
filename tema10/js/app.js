@@ -4,22 +4,15 @@
 
   app.js es el CONTROLADOR: escucha a la página y le pide cosas al modelo (el pedido).
   No pinta nada: la vista se entera sola de los cambios, porque está suscrita al pedido.
-
-  Cómo usar esta plantilla:
-  · Escribe tu código donde pone TODO y, cuando termines, borra el TODO.
-  · Ábrela con Live Server: con doble clic (file://) los módulos no cargan.
-  · Hasta que hagas el ejercicio 1, la consola dice «Pedido is not defined»: es lo primero que arreglas.
 */
 
 // ============================================================
 // Ejercicio 1 · Módulos: lo que usa el controlador
 // ============================================================
 
-// TODO: en index.html, cambia el <script> por un módulo: type="module" (y quita defer).
-// TODO: importa aquí lo que usa este archivo, una línea por módulo. Quita las // y ya está:
 import { crearBebida, anadirExtra } from "./bebidas.js";
 import { Pedido } from "./pedido.js";
-import { pintarPedido, pintarContador, anotar } from "./vista.js";
+import { pintarPedido, pintarContador, anotar, firmar } from "./vista.js";
 
 console.log("app.js cargado como módulo");
 
@@ -35,10 +28,10 @@ const pedido = Pedido.obtener();
 // Ejercicio 3 · Los observadores: las partes de la vista que se actualizan solas
 // ============================================================
 
-// TODO: suscribe al pedido las tres funciones de la vista, una por línea:
-//       pedido.suscribir(pintarPedido);   y lo mismo con pintarContador y con anotar.
-//       Ojo: se pasa la función, sin paréntesis.
-// TODO: suscribe también tu observador firmar (y añádelo al import de vista.js de arriba).
+pedido.suscribir(pintarPedido);
+pedido.suscribir(pintarContador);
+pedido.suscribir(anotar);
+pedido.suscribir(firmar);
 
 
 // ============================================================
@@ -79,5 +72,4 @@ document.querySelector("#vaciar").addEventListener("click", () => {
   console.log("Pedido vaciado");
 });
 
-// TODO (ejercicio 3): la primera pintura. Al final de todo, pedido.notificar();
-//       para que los observadores enseñen el pedido vacío nada más abrir la página.
+pedido.notificar();

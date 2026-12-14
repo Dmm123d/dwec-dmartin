@@ -2,7 +2,6 @@
   Tarea 10 · DWEC · David Martín Martí
   vista.js: la VISTA. Solo pinta: recibe el pedido y lo enseña en la página.
   Las funciones pintar… y anotar son observadores: se suscriben al pedido en app.js.
-  Viene hecho, menos tu observador firmar(), al final (ejercicio 3).
 */
 
 // 1.4 → "1,40 €"
@@ -70,7 +69,6 @@ export function anotar(pedido) {
   }
 }
 
-
-// TODO (ejercicio 3): tu observador. Escribe y exporta la función firmar(pedido), que escriba en #firma
-//       «Te atiende [tu nombre] · 3 bebidas». Para el número de bebidas, usa cuantas(pedido), que está arriba.
-//       Pista: como en pintarContador, con document.querySelector("#firma").textContent = `…`;
+export function firmar(pedido) {
+  document.querySelector("#firma").textContent = `Te atiende David · ${cuantas(pedido)}.`;
+}

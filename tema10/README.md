@@ -2,15 +2,7 @@
 
 **Autor:** David Martín Martí · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
 
-> **Plantilla de la tarea 10.** Cómo usarla:
->
-> 1. Copia esta carpeta en tu repositorio de DWEC y cámbiale el nombre a `tema10`.
-> 2. Casi todo viene hecho. Tu trabajo está donde pone `TODO`: en `index.html` y en los cuatro archivos de `js/`.
-> 3. Ábrela siempre con Live Server: con doble clic (`file://`) el navegador no carga los módulos.
-> 4. Sustituye las imágenes de `capturas/` por las tuyas, **con el mismo nombre**.
-> 5. Todo lo que va entre [corchetes] es un hueco: cámbialo por lo tuyo. Al terminar, borra este aviso.
-
-[Una o dos líneas: qué hay en esta carpeta y cómo se prueba.]
+En esta carpeta está la Cafetería de David: una carta, un pedido con su total y un registro de avisos, repartidos en cuatro módulos (`bebidas.js`, `pedido.js`, `vista.js` y `app.js`) que usan los patrones Factoría, Decorador, Singleton y Observador organizados como MVC. Para probarla hay que abrir `index.html` con Live Server y la consola abierta (F12).
 
 ## Capturas
 
@@ -26,14 +18,14 @@ La función existe en `bebidas.js`, pero ahora el código se carga como módulo 
 
 <img src="capturas/b-especial.png" alt="La carta con mi bebida especial y mi extra, y un pedido con ellas" width="600">
 
-[La carta y un pedido con tu bebida especial, una de ellas con tu extra. ¿Cuánto cuesta tu bebida y por qué? ¿Cuánto cuesta con tu extra?]
+En la carta aparecen mi bebida «Especial David» y mi extra, el té matcha. Mi bebida cuesta 1,50 €: 1 € más 0,10 € por cada letra de David, que tiene 5 letras. Con el té matcha (+0,50 €) sale en el pedido como «Especial David con té matcha» y cuesta 2,00 €.
 
 ### c) Ejercicio 3: el pedido avisa
 
 <img src="capturas/c-firma.png" alt="El pedido después de quitar una bebida, con mi firma y el registro" width="600">
 
-[El pedido después de quitar una bebida con su ×. ¿Qué observadores se han enterado y qué ha cambiado cada uno?]
+Al quitar una bebida con su ×, el pedido avisa a sus cuatro observadores: `pintarPedido` vuelve a pintar la lista y el total, `pintarContador` actualiza el número de bebidas, `anotar` añade una línea nueva en el registro con la hora y `firmar` cambia la firma a «Te atiende David» con el número de bebidas que quedan.
 
 ## Uso de IA
 
-[Si has usado IA: qué herramienta, para qué y qué hiciste después con su respuesta. Si no la has usado, borra este apartado.]
+He usado Claude para redactar el borrador del README y posteriormente adaptarlo. Tambíen lo he usado para revisar la práctica y comprobar que no hay errores.

@@ -45,7 +45,15 @@ class Chocolate {
 //   · el nombre de la clase: Especial;
 //   · this.nombre: "Especial [tu nombre]", por ejemplo "Especial Lucía";
 //   · el precio: 1 € más 0,10 € por cada letra de tu primer nombre. Lucía tiene 5 letras: return 1.5;
+class Especial {
+  constructor() {
+    this.nombre = "Especial David";
+  }
 
+  precio() {
+    return 1.5;
+  }
+}
 
 // La Factoría: recibe el tipo como texto (el value de la carta) y devuelve la bebida.
 // Quien la llama no conoce las clases.
@@ -58,6 +66,8 @@ export function crearBebida(tipo) {
     case "chocolate":
       return new Chocolate();
     // TODO (ejercicio 2): case "especial": que devuelva tu bebida especial, como los de arriba.
+    case "especial":
+      return new Especial();
     default:
       console.error(`crearBebida: no tenemos «${tipo}» en la carta`);
       return null;
@@ -101,11 +111,19 @@ export function conNata(bebida) {
 // TODO (ejercicio 2): tu extra. Elige uno que no esté en la carta (canela, hielo, caramelo, menta…)
 //   y copia conLeche cambiando tres cosas: el nombre de la función (conCanela, conHielo…),
 //   el texto que se añade al nombre (" con canela") y lo que suma al precio (como mucho, 0,50 €).
+export function conMatcha(bebida) {
+  return {
+    nombre: `${bebida.nombre} con té matcha`,
+    precio() {
+      return bebida.precio() + 0.5;            // el precio de la bebida envuelta, más el extra
+    }
+  };
+}
 
 
 // Aplica el decorador de un extra por su nombre (el value de la casilla de la carta)
 export function anadirExtra(bebida, extra) {
   // TODO (ejercicio 2): añade tu extra al objeto, como los otros tres: canela: conCanela
-  const DECORADORES = { leche: conLeche, azucar: conAzucar, nata: conNata };
+  const DECORADORES = { leche: conLeche, azucar: conAzucar, nata: conNata, matcha: conMatcha };
   return DECORADORES[extra](bebida);
 }

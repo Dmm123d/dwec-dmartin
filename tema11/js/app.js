@@ -37,12 +37,18 @@ function pintarAvisos() {
 function actualizarContador() {
   // TODO: cuenta los .aviso con .length y escríbelo en #total con .text()
   // TODO: #sinAvisos lleva d-none si hay avisos: .toggleClass("d-none", condición)
+  const total = $(".aviso").length;
+  $("#total").text(total);
+  $("#sinAvisos").toggleClass("d-none", total > 0);
 }
 
 // Todos los avisos, más claros
 function marcarTodosLeidos() {
   // TODO: la clase opacity-50 a todos los .aviso, en una línea y sin forEach
   // TODO: un console.log con cuántos avisos se han marcado
+  $(".aviso").addClass("opacity-50");
+  const total = $(".aviso.opacity-50").length;
+  console.log(`Marcar Todos Leídos: ${total} avisos marcados`);
 }
 
 
@@ -61,6 +67,9 @@ $(function () {
   //   - a #lista se le quitan "small fs-5" y se le pone la clase del botón: $(this).data("clase")
   //   - el botón pulsado, active; sus hermanos, sin active: .siblings()
   //   - un console.log con el texto del botón
+  $(".tamano").on("click", function () {
+    $("#lista").removeClass("small","fs-5");
+  });
 
   // TODO: on("input") en #buscar:
   //   - el texto con $(this).val(), sin espacios y en minúsculas
